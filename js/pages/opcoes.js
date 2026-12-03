@@ -43,47 +43,9 @@ function desenharResultadosMembros() {
 }
 
 function mostrarDadosPlano(dados) {
-    const atual = document.getElementById('planoAtual');
-    atual.innerHTML = dados.plano
-        ? `<p><strong>${esc(dados.plano.Nome)}</strong>
-            <span class="badge ${Number(dados.plano.Partilhado) === 1 ? 'badge-ok' : 'badge-cinza'}">
-                ${Number(dados.plano.Partilhado) === 1 ? 'Familiar' : 'Solitário'}
-            </span></p>
-            ${Number(dados.plano.PodeApagar) === 1
-                ? `<p class="meta">És o criador deste plano.</p>
-                   <button type="button" class="btn btn-perigo" id="btnApagarPlano"
-                           data-id-plano="${Number(dados.plano.Id)}">Apagar este plano</button>`
-                : '<p class="meta">Só o criador do plano o pode apagar.</p>'}`
-        : '<p>Ainda não tens um plano associado. Cria um nesta página.</p>';
-
     utilizadoresDisponiveis = dados.utilizadores;
     desenharResultadosMembros();
 }
-
-document.getElementById('planoAtual').addEventListener('click', async (evento) => {
-    const botao = evento.target.closest('#btnApagarPlano');
-    if (!botao) return;
-
-    if (!confirm('Apagar este plano para todos os membros? O plano deixa de aparecer, mas os dados históricos serão preservados.')) {
-        return;
-    }
-
-    botao.disabled = true;
-    botao.textContent = 'A apagar...';
-    const resposta = await pedirApi(API_PLANOS, {
-        acao: 'eliminar',
-        idPlano: Number(botao.dataset.idPlano)
-    });
-    if (!resposta.ok) {
-        toast(resposta.erro || 'Não foi possível apagar o plano.', 'erro');
-        botao.disabled = false;
-        botao.textContent = 'Apagar este plano';
-        return;
-    }
-
-    toast('Plano apagado. Os dados históricos foram preservados.');
-    await carregarOpcoes();
-});
 
 async function carregarOpcoes() {
     const resposta = await pedirApi(API_PLANOS, { acao: 'dados' });
@@ -169,7 +131,7 @@ formPlano.addEventListener('submit', async (evento) => {
 });
 
 (async () => {
-    if (!await iniciarPagina('opcoes', false)) return;
+    if (!await iniciarPaginaSemPlano('opcoes')) return;
     mostrarTipoPlano();
     await carregarOpcoes();
 })();

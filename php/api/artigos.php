@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . "/../includes/funcoes.php";
 
 [$idUtilizador, $d] = iniciarApi();
@@ -17,10 +17,8 @@ try {
                     LEFT JOIN Utilizador uc ON uc.Id = a.IdCriadoPor
                     LEFT JOIN Utilizador ua ON ua.Id = a.IdAlteradoPor
                     WHERE a.IdPlano = :p
-                       OR (a.IdPlano IS NULL AND a.IdCriadoPor IN (
-                           SELECT IdUtilizador FROM UtilizadorPlano WHERE IdPlano = :p2
-                       ))";
-            $params = [":p" => $idPlano, ":p2" => $idPlano];
+                      AND t.IdPlano = :p_tipo";
+            $params = [":p" => $idPlano, ":p_tipo" => $idPlano];
             if (!empty($d["idTipo"])) {
                 $sql .= " AND a.IdTipoArtigo = :t";
                 $params[":t"] = inteiroObrigatorio($d, "idTipo", "Tipo de artigo");
@@ -29,7 +27,6 @@ try {
             $stmt->execute($params);
             $dados = $stmt->fetchAll();
             foreach ($dados as &$artigo) {
-                // Todos os registos devolvidos pertencem a membros do plano → editáveis
                 $artigo["OrigemCatalogo"] = "plano";
                 $artigo["PodeEditar"] = 1;
             }
@@ -42,18 +39,9 @@ try {
             $tipo = inteiroObrigatorio($d, "idTipoArtigo", "Tipo de artigo");
             $stmt = $pdo->prepare(
                 "SELECT 1 FROM TipoArtigo
-                 WHERE Id = :t
-                   AND (
-                       IdPlano = :p
-                       OR EXISTS (
-                           SELECT 1
-                           FROM UtilizadorPlano up_membro
-                           WHERE up_membro.IdPlano = :p_membros
-                             AND up_membro.IdUtilizador = TipoArtigo.IdCriadoPor
-                       )
-                   )"
+                 WHERE Id = :t AND IdPlano = :p"
             );
-            $stmt->execute([":t" => $tipo, ":p" => $idPlano, ":p_membros" => $idPlano]);
+            $stmt->execute([":t" => $tipo, ":p" => $idPlano]);
             if (!$stmt->fetchColumn()) {
                 erro("Escolhe um tipo de artigo deste plano.", 400);
             }
@@ -68,7 +56,11 @@ try {
             $id   = inteiroObrigatorio($d, "id", "Id");
             $nome = textoObrigatorio($d, "nome", 100, "Nome");
             $tipo = inteiroObrigatorio($d, "idTipoArtigo", "Tipo de artigo");
-            $stmt = $pdo->prepare("SELECT 1 FROM Artigo WHERE Id = :id AND (IdPlano = :p OR IdPlano IS NULL)");
+            $stmt = $pdo->prepare(
+                "SELECT 1 FROM Artigo
+                 WHERE Id = :id
+                   AND IdPlano = :p"
+            );
             $stmt->execute([":id" => $id, ":p" => $idPlano]);
             if (!$stmt->fetchColumn()) {
                 erro("Este artigo não pertence ao teu plano e não pode ser alterado.", 403);
@@ -76,33 +68,39 @@ try {
             $stmt = $pdo->prepare(
                 "SELECT 1 FROM TipoArtigo
                  WHERE Id = :t
-                   AND (
-                       IdPlano = :p
-                       OR EXISTS (
-                           SELECT 1
-                           FROM UtilizadorPlano up_membro
-                           WHERE up_membro.IdPlano = :p_membros
-                             AND up_membro.IdUtilizador = TipoArtigo.IdCriadoPor
-                       )
-                   )"
+                   AND IdPlano = :p"
             );
-            $stmt->execute([":t" => $tipo, ":p" => $idPlano, ":p_membros" => $idPlano]);
+            $stmt->execute([":t" => $tipo, ":p" => $idPlano]);
             if (!$stmt->fetchColumn()) {
                 erro("Escolhe um tipo de artigo deste plano.", 400);
             }
             $stmt = $pdo->prepare(
                 "UPDATE Artigo
                  SET Nome = :n, IdTipoArtigo = :t, IdAlteradoPor = :u, DataAlterado = NOW()
-                 WHERE Id = :id AND (IdPlano = :p OR IdPlano IS NULL)"
+                 WHERE Id = :id
+                   AND IdPlano = :p"
             );
-            $stmt->execute([":n" => $nome, ":t" => $tipo, ":u" => $idUtilizador, ":id" => $id, ":p" => $idPlano]);
+            $stmt->execute([
+                ":n" => $nome,
+                ":t" => $tipo,
+                ":u" => $idUtilizador,
+                ":id" => $id,
+                ":p" => $idPlano,
+            ]);
             sucesso();
             break;
 
         case "apagar":
             $id = inteiroObrigatorio($d, "id", "Id");
-            $stmt = $pdo->prepare("DELETE FROM Artigo WHERE Id = :id AND (IdPlano = :p OR IdPlano IS NULL)");
-            $stmt->execute([":id" => $id, ":p" => $idPlano]);
+            $stmt = $pdo->prepare(
+                "DELETE FROM Artigo
+                 WHERE Id = :id
+                   AND IdPlano = :p"
+            );
+            $stmt->execute([
+                ":id" => $id,
+                ":p" => $idPlano,
+            ]);
             if (!$stmt->rowCount()) {
                 erro("Este artigo não pertence ao teu plano e não pode ser apagado.", 403);
             }

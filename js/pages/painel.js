@@ -22,12 +22,16 @@ async function carregarAvisoSemDados(orcamento) {
 
     const mes = NOMES_MESES[(orcamento && orcamento.mes ? orcamento.mes : new Date().getMonth() + 1) - 1];
     caixa.hidden = false;
-    caixa.className = "alerta-orcamento";
+    caixa.className = "aviso-sem-dados";
     caixa.innerHTML = `
-        <strong>Ainda não há orçamento nem compras em ${esc(mes)}.</strong>
-        <span>Começa por definir o orçamento do mês para poderes planear e fechar compras.
-        <a href="orcamentos.html">Criar orçamento</a>
-        <a href="planeamento.html">Criar lista de compras</a></span>`;
+        <div class="aviso-sem-dados-conteudo">
+            <strong>Ainda não há orçamento nem compras em ${esc(mes)}.</strong>
+            <p>Define o orçamento do mês para poderes planear e fechar compras.</p>
+        </div>
+        <div class="aviso-sem-dados-acoes">
+            <a class="btn btn-principal" href="orcamentos.html">Criar orçamento</a>
+            <a class="btn btn-secundario" href="planeamento.html">Criar lista de compras</a>
+        </div>`;
 }
 
 async function carregarMembrosPlano() {

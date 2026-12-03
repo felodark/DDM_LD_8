@@ -1,6 +1,6 @@
 -- Isola novos tipos de artigo e artigos por plano.
 -- Registos existentes mantêm IdPlano = NULL: não são apagados nem reatribuídos.
--- A aplicação apresenta-os como registos antigos partilhados e só de leitura.
+-- Permanecem guardados na base de dados, mas não são apresentados nos planos.
 -- O código deixa de ser usado para aderir; os códigos antigos são preservados.
 -- Executar uma vez no phpMyAdmin, com ld2_2026 selecionada.
 USE ld2_2026;

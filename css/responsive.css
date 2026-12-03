@@ -26,6 +26,16 @@
     .barra-titulo > .btn-principal { width: 100%; }
     .filtros select { flex: 1; }
 
+    .aviso-sem-dados {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .aviso-sem-dados-acoes {
+        justify-content: flex-start;
+    }
+
     th, td { padding: 8px; }
     .tabela-wrap input { width: 80px; }
 

@@ -78,5 +78,5 @@ $('#form').addEventListener('submit', async (e) => {
 });
 
 (async () => {
-    if (await iniciarPagina('utilizadores')) carregar();
+    if (await iniciarPagina('utilizadores', false)) carregar();
 })();

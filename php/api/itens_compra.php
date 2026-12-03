@@ -37,17 +37,9 @@ function validarArtigoDoPlano(PDO $pdo, int $idArtigo, int $idUtilizador): void
     $stmt = $pdo->prepare(
         'SELECT 1 FROM Artigo
          WHERE Id = :a
-           AND (
-               IdPlano = :p
-               OR EXISTS (
-                   SELECT 1
-                   FROM UtilizadorPlano up_membro
-                   WHERE up_membro.IdPlano = :p_membros
-                     AND up_membro.IdUtilizador = Artigo.IdCriadoPor
-               )
-           )'
+           AND IdPlano = :p'
     );
-    $stmt->execute([':a' => $idArtigo, ':p' => $idPlano, ':p_membros' => $idPlano]);
+    $stmt->execute([':a' => $idArtigo, ':p' => $idPlano]);
     if (!$stmt->fetchColumn()) {
         erro('Este artigo pertence a outro plano.', 403);
     }

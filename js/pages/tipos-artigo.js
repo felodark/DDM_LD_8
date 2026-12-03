@@ -6,8 +6,8 @@ async function carregar() {
     const r = await pedirApi(API, { acao: "listar" });
     if (!r.ok) return toast(r.erro, "erro");
 
-    $("#corpoTabela").innerHTML = r.dados.length
-        ? r.dados.map((t) => `
+    function linhaTipo(t) {
+        return `
             <tr>
                 <td>${esc(t.Nome)}</td>
                 <td>
@@ -18,8 +18,11 @@ async function carregar() {
                     <button class="btn btn-secundario" data-editar="${t.Id}" data-nome="${esc(t.Nome)}">Editar</button>
                     <button class="btn btn-perigo" data-apagar="${t.Id}">Apagar</button>
                 </td>
-            </tr>`).join("")
-        : '<tr><td colspan="3" class="vazio">Sem tipos de artigo neste plano. Adiciona um novo.</td></tr>';
+            </tr>`;
+    }
+
+    const html = r.dados.map(linhaTipo).join("");
+    $("#corpoTabela").innerHTML = html || '<tr><td colspan="3" class="vazio">Sem tipos de artigo neste plano. Adiciona um novo.</td></tr>';
 }
 
 function abrir(id = null, nome = "") {

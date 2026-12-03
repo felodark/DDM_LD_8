@@ -89,13 +89,29 @@ async function pedirApi(url, dados) {
 }
 
 // Inicialização comum a páginas dentro de um plano
-async function iniciarPagina(paginaAtual) {
+async function iniciarPagina(paginaAtual, comMenu = true) {
     const r = await pedirApi('../php/api/sessao.php');
     if (!r.ok) {
         window.location.href = 'login.html';
         return false;
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
+
+    // A conta administrativa tem uma área própria e não deve tentar abrir
+    // páginas de planos, que pertencem exclusivamente aos utilizadores normais.
+    if (r.tipoConta === 'admin') {
+        montarCabecalho(paginaAtual, nome, false, 'admin');
+        if (paginaAtual !== 'utilizadores' && paginaAtual !== 'admin') {
+            window.location.replace('utilizadores.html');
+            return false;
+        }
+        return r;
+    }
+
+    if (!comMenu) {
+        montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
+        return r;
+    }
 
     const rPlano = await pedirApi('../php/api/planos.php', { acao: 'listar' });
     if (!rPlano.ok || !rPlano.idSelecionado) {
@@ -105,8 +121,14 @@ async function iniciarPagina(paginaAtual) {
     }
 
     const plano = rPlano.dados.find((p) => Number(p.Id) === Number(rPlano.idSelecionado));
-    montarCabecalho(paginaAtual, nome, true, r.tipoConta || 'utilizador');
-    return true;
+    montarCabecalho(
+        paginaAtual,
+        nome,
+        true,
+        r.tipoConta || 'utilizador',
+        plano ? plano.Nome : ''
+    );
+    return r;
 }
 
 // Inicialização para páginas sem plano (login, registo, inicio, opcoes, conta)
@@ -117,6 +139,13 @@ async function iniciarPaginaSemPlano(paginaAtual) {
         return false;
     }
     const nome = r.nome || r.utilizador || 'Utilizador';
+
+    // Impede que a conta administrativa visualize o conteúdo normal da app.
+    if (r.tipoConta === 'admin') {
+        window.location.replace('utilizadores.html');
+        return false;
+    }
+
     montarCabecalho(paginaAtual, nome, false, r.tipoConta || 'utilizador');
-    return true;
+    return r;
 }
