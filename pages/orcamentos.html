@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Orçamentos</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo">
+            <h1>Orçamentos mensais</h1>
+            <button id="btnNovo" class="btn btn-principal">+ Novo orçamento</button>
+        </div>
+
+        <p class="meta">A etiqueta junto a cada mês indica se o orçamento é do mês atual, futuro ou histórico. O painel e o modo Compra mostram o orçamento do mês atual.</p>
+
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                    <tr><th>Mês</th><th class="num">Valor</th><th>Criado por</th><th>Alterado por</th><th></th></tr>
+                </thead>
+                <tbody id="corpoTabela"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <dialog id="dlg">
+        <form id="form" novalidate>
+            <h2 id="tituloDlg">Novo orçamento</h2>
+            <p class="meta ajuda-orcamento">Define o limite máximo do plano para um mês. O autor e as datas ficam registados automaticamente.</p>
+            <div class="campo">
+                <label for="mes">Mês</label>
+                <select id="mes"></select>
+            </div>
+            <div class="campo">
+                <label for="ano">Ano</label>
+                <input type="number" id="ano" min="2000" max="2100" step="1" inputmode="numeric" required>
+            </div>
+            <div class="campo">
+                <label for="valor">Valor máximo a gastar (€)</label>
+                <input type="number" id="valor" min="0" step="0.01" inputmode="decimal" required>
+            </div>
+            <p class="mensagem-erro" role="alert" hidden></p>
+            <div class="dialog-botoes">
+                <button type="button" id="btnCancelar" class="btn btn-secundario">Cancelar</button>
+                <button type="submit" class="btn btn-principal">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/orcamentos.js?v=20261203105202"></script>
+</body>
+</html>

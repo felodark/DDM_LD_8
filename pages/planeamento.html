@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Planeamento de Compras</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo">
+            <h1>Planeamento de Compras</h1>
+            <div class="filtros">
+                <select id="filtroEstado" aria-label="Filtrar por estado">
+                    <option value="">Todas</option>
+                    <option value="abertas">Em aberto</option>
+                    <option value="fechadas">Fechadas</option>
+                </select>
+                <a class="btn btn-secundario" href="../php/api/exportar_csv.php">Exportar CSV</a>
+                <button id="btnNovo" class="btn btn-principal">+ Nova compra</button>
+            </div>
+        </div>
+
+        <div id="avisoOrcamento" class="alerta-orcamento" role="alert" hidden></div>
+
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                    <tr><th>Nome</th><th>Criada</th><th>Estado</th><th class="num">Itens</th><th class="num">Gasto</th><th></th></tr>
+                </thead>
+                <tbody id="corpoTabela"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <dialog id="dlg">
+        <form id="form" novalidate>
+            <h2>Nova compra</h2>
+            <div class="campo">
+                <label for="nome">Nome da compra</label>
+                <input type="text" id="nome" maxlength="100" placeholder="Ex.: Compras da semana" required>
+            </div>
+            <p class="mensagem-erro" role="alert" hidden></p>
+            <div class="dialog-botoes">
+                <button type="button" id="btnCancelar" class="btn btn-secundario">Cancelar</button>
+                <button type="submit" class="btn btn-principal">Criar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dlgAvisoOrcamento" class="dlg-aviso">
+        <div class="dlg-aviso-conteudo">
+            <h2>Não é possível criar a compra</h2>
+            <p id="txtAvisoOrcamento" class="dlg-aviso-texto"></p>
+            <div class="dialog-botoes">
+                <button type="button" id="btnFecharAviso" class="btn btn-secundario">Cancelar</button>
+                <a href="orcamentos.html" class="btn btn-principal">Criar orçamento</a>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/planeamento.js?v=20261203105202"></script>
+</body>
+</html>

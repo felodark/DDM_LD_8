@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Estatísticas</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo"><h1>Estatísticas</h1></div>
+
+        <div class="abas">
+            <button class="aba ativa" data-painel="painelEstatisticas">Estatísticas</button>
+            <button class="aba" data-painel="painelDecisao">Apoio à decisão</button>
+        </div>
+
+        <!-- Separador 1: orçamento vs compras, e compras fechadas -->
+        <section id="painelEstatisticas">
+            <div id="resumoFechadas" class="painel-form"></div>
+
+            <h2>Orçamento vs. compras por mês</h2>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Mês</th><th class="num">Orçamento</th><th class="num">Total de compras</th><th class="num">Diferença</th></tr>
+                    </thead>
+                    <tbody id="corpoMensal"></tbody>
+                </table>
+            </div>
+            <p class="meta">O total de compras soma os artigos já registados como adquiridos
+                (compras abertas e fechadas) pela data de aquisição do item.</p>
+
+            <h2>Compras fechadas</h2>
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Compra</th><th>Fechada em</th><th class="num">Itens</th><th class="num">% Previstos</th><th class="num">% Não previstos</th></tr>
+                    </thead>
+                    <tbody id="corpoFechadas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Separador 2: sugestões -->
+        <section id="painelDecisao" hidden>
+            <div class="painel-form">
+                <h3>Orçamento do próximo mês</h3>
+                <button id="btnSugerirOrcamento" class="btn btn-principal">Sugerir orçamento</button>
+                <div id="resultadoOrcamento" style="margin-top:12px"></div>
+            </div>
+
+            <div class="painel-form">
+                <h3>Lista de compras para esta semana</h3>
+                <button id="btnSugerirLista" class="btn btn-principal">Sugerir lista de compras</button>
+                <div id="resultadoLista" style="margin-top:12px"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/estatisticas.js?v=20261203105202"></script>
+</body>
+</html>

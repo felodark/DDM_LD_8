@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Editar Compra</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo">
+            <h1 id="titulo">Compra</h1>
+            <a class="btn btn-secundario" href="planeamento.html">← Voltar</a>
+        </div>
+
+        <div id="aviso"></div>
+
+        <div id="blocoCompra" hidden>
+            <div class="painel-form">
+                <label for="nomeCompra">Nome da compra</label>
+                <div class="linha-form">
+                    <input type="text" id="nomeCompra" maxlength="100">
+                    <button id="btnGuardarNome" class="btn btn-principal">Guardar nome</button>
+                </div>
+                <p class="meta" id="metaCompra"></p>
+            </div>
+
+            <div class="painel-form" id="blocoAdicionar">
+                <h3>Adicionar artigo previsto</h3>
+                <div class="linha-form">
+                    <div><label for="selTipo">Tipo de artigo</label><select id="selTipo"></select></div>
+                    <div><label for="selArtigo">Artigo</label><select id="selArtigo"></select></div>
+                    <div>
+                        <label for="qtdPrevista">Quantidade prevista</label>
+                        <input type="number" id="qtdPrevista" min="1" step="1" value="1" inputmode="numeric">
+                    </div>
+                    <button id="btnAdicionar" class="btn btn-principal">Adicionar</button>
+                </div>
+                <p id="avisoQtdPrevista" class="alerta-campo" role="alert" hidden></p>
+            </div>
+
+            <p id="avisoTabelaQtd" class="alerta-campo" role="alert" hidden></p>
+
+            <div class="tabela-wrap">
+                <table>
+                    <thead>
+                        <tr id="cabecalhoItens"></tr>
+                    </thead>
+                    <tbody id="corpoItens"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/compra-edicao.js?v=20261203105202"></script>
+</body>
+</html>

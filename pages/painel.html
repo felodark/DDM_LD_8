@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Plano</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div id="avisoSemDados" class="alerta-orcamento" role="alert" hidden></div>
+
+        <section class="dashboard-boasvindas painel-boasvindas">
+            <div>
+                <p class="dashboard-etiqueta">PLANO SELECIONADO</p>
+                <h1>O teu espaço de compras.</h1>
+                <p>Planeia listas, acompanha as despesas e mantém o orçamento sob controlo.</p>
+                <div id="membrosPlano" class="painel-membros" aria-live="polite">
+                    <span class="meta">A carregar membros...</span>
+                </div>
+            </div>
+            <a class="btn btn-principal" href="planeamento.html">+ Criar lista de compras</a>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">VISÃO FINANCEIRA</p>
+                    <h2>Orçamento deste mês</h2>
+                </div>
+                <a href="orcamentos.html">Ver orçamentos</a>
+            </div>
+            <div id="caixaOrcamento" class="orcamento"></div>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">PRÓXIMAS TAREFAS</p>
+                    <h2>Compras em aberto</h2>
+                </div>
+                <a href="planeamento.html">Ver planeamento</a>
+            </div>
+            <div id="listaAbertas" class="grelha"></div>
+        </section>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/painel.js?v=20261203105202"></script>
+</body>
+</html>

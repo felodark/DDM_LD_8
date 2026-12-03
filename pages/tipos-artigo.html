@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Tipos de Artigo</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo">
+            <h1>Tipos de Artigo</h1>
+            <button id="btnNovo" class="btn btn-principal">+ Novo tipo</button>
+        </div>
+        <p class="meta">São mostrados os tipos do plano ativo e os criados por membros desse plano noutros planos. Os tipos de outro plano ficam disponíveis para consulta e utilização, mas só podem ser editados no plano de origem.</p>
+
+        <div class="tabela-wrap">
+            <table>
+                <thead><tr><th>Nome</th><th>Registo</th><th></th></tr></thead>
+                <tbody id="corpoTabela"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <dialog id="dlg">
+        <form id="form" novalidate>
+            <h2 id="tituloDlg">Novo tipo de artigo</h2>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" maxlength="100" required>
+            </div>
+            <p class="mensagem-erro" role="alert" hidden></p>
+            <div class="dialog-botoes">
+                <button type="button" id="btnCancelar" class="btn btn-secundario">Cancelar</button>
+                <button type="submit" class="btn btn-principal">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/tipos-artigo.js?v=20261203105202"></script>
+</body>
+</html>

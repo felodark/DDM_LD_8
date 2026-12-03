@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Início</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+    <script>window.location.replace('inicio.html');</script>
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <section class="dashboard-boasvindas">
+            <div>
+                <p class="dashboard-etiqueta">GESTÃO DOMÉSTICA</p>
+                <h1>As finanças da casa,<br>num só lugar.</h1>
+                <p>Organiza listas de compras, acompanha os gastos e mantém o orçamento sob controlo.
+                   Nos planos familiares, todos partilham as mesmas compras.</p>
+            </div>
+            <a class="btn btn-principal" href="planeamento.html">+ Criar lista de compras</a>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">ESPAÇO ATIVO</p>
+                    <h2>O teu plano</h2>
+                </div>
+                <a class="btn btn-secundario" href="opcoes.html">Gerir planos</a>
+            </div>
+            <div id="resumoPlano" class="dashboard-plano">
+                <p class="meta">A carregar plano...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">VISÃO FINANCEIRA</p>
+                    <h2>Orçamento deste mês</h2>
+                </div>
+                <a href="orcamentos.html">Ver orçamentos</a>
+            </div>
+            <div id="caixaOrcamento" class="orcamento"></div>
+        </section>
+
+        <section class="dashboard-explicacao">
+            <h2>O que podes fazer no iShopping?</h2>
+            <div class="grelha dashboard-passos">
+                <article class="cartao">
+                    <span class="dashboard-numero">01</span>
+                    <h3>Planear</h3>
+                    <p>Cria uma lista e prepara os artigos antes de ires às compras.</p>
+                </article>
+                <article class="cartao">
+                    <span class="dashboard-numero">02</span>
+                    <h3>Acompanhar</h3>
+                    <p>Regista quantidades e preços para saberes quanto estás a gastar.</p>
+                </article>
+                <article class="cartao">
+                    <span class="dashboard-numero">03</span>
+                    <h3>Partilhar</h3>
+                    <p>Usa um plano familiar para manter a lista e o orçamento sincronizados entre utilizadores.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">PRÓXIMAS TAREFAS</p>
+                    <h2>Compras em aberto</h2>
+                </div>
+                <a href="planeamento.html">Ver planeamento</a>
+            </div>
+            <div id="listaAbertas" class="grelha"></div>
+        </section>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/principal.js?v=20261203105202"></script>
+</body>
+</html>

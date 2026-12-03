@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - A minha conta</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo pagina-conta">
+        <div class="barra-titulo">
+            <div>
+                <p class="dashboard-etiqueta">DEFINIÇÕES PESSOAIS</p>
+                <h1>A minha conta</h1>
+                <p class="meta">Gere os teus dados de acesso, independentemente dos teus planos.</p>
+            </div>
+        </div>
+
+        <div class="conta-grelha">
+            <section class="cartao conta-seccao">
+                <h2>Dados do utilizador</h2>
+                <p>Altera o nome apresentado e o username usado para iniciar sessão.</p>
+                <form id="formPerfil" novalidate>
+                    <div class="campo">
+                        <label for="nomeConta">Nome</label>
+                        <input id="nomeConta" name="nome" type="text" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="campo">
+                        <label for="usernameConta">Username</label>
+                        <input id="usernameConta" name="username" type="text" maxlength="50"
+                               autocomplete="username" autocapitalize="none" required>
+                    </div>
+                    <p id="erroPerfil" class="mensagem-erro" role="alert" hidden></p>
+                    <button id="btnGuardarPerfil" class="btn btn-principal" type="submit">Guardar alterações</button>
+                </form>
+            </section>
+
+            <section class="cartao conta-seccao">
+                <h2>Alterar password</h2>
+                <p>Para proteger a conta, confirma primeiro a password atual.</p>
+                <form id="formPassword" novalidate>
+                    <div class="campo">
+                        <label for="passwordAtual">Password atual</label>
+                        <input id="passwordAtual" type="password" autocomplete="current-password" required>
+                    </div>
+                    <div class="campo">
+                        <label for="passwordNova">Nova password</label>
+                        <input id="passwordNova" type="password" minlength="4" autocomplete="new-password" required>
+                    </div>
+                    <div class="campo">
+                        <label for="passwordConfirmacao">Confirmar nova password</label>
+                        <input id="passwordConfirmacao" type="password" minlength="4" autocomplete="new-password" required>
+                    </div>
+                    <p id="erroPassword" class="mensagem-erro" role="alert" hidden></p>
+                    <button id="btnGuardarPassword" class="btn btn-principal" type="submit">Atualizar password</button>
+                </form>
+            </section>
+
+            <section class="cartao conta-seccao conta-apagar">
+                <h2>Apagar conta</h2>
+                <p>A conta será desativada e deixarás de conseguir iniciar sessão. Os registos históricos associados, como compras e orçamentos, serão preservados.</p>
+                <form id="formApagarConta" novalidate>
+                    <div class="campo">
+                        <label for="passwordApagar">Password atual</label>
+                        <input id="passwordApagar" type="password" autocomplete="current-password" required>
+                    </div>
+                    <div class="campo">
+                        <label for="confirmacaoApagar">Escreve <strong>APAGAR</strong> para confirmar</label>
+                        <input id="confirmacaoApagar" type="text" autocomplete="off" required>
+                    </div>
+                    <p id="erroApagarConta" class="mensagem-erro" role="alert" hidden></p>
+                    <button id="btnApagarConta" class="btn btn-perigo" type="submit">Desativar e apagar a minha conta</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/conta.js?v=20261203105202"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Início</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo inicio">
+        <section class="inicio-saudacao" aria-labelledby="saudacaoTitulo">
+            <div class="inicio-saudacao-identidade">
+                <span id="saudacaoAvatar" class="inicio-saudacao-avatar" aria-hidden="true">i</span>
+                <div>
+                    <p class="dashboard-etiqueta">A TUA CONTA</p>
+                    <h2 id="saudacaoTitulo">Olá!</h2>
+                    <p id="saudacaoUsername" class="inicio-saudacao-username">A confirmar a conta...</p>
+                </div>
+            </div>
+            <span class="inicio-saudacao-estado"><span aria-hidden="true"></span>Sessão iniciada</span>
+        </section>
+
+        <section class="dashboard-boasvindas">
+            <div>
+                <p class="dashboard-etiqueta">GESTÃO DOMÉSTICA</p>
+                <h1>Compras e orçamento,<br>sempre organizados.</h1>
+                <p>O iShopping ajuda-te a planear listas, registar o que compras e acompanhar os gastos.
+                   Escolhe um dos teus planos para abrir o respetivo espaço de trabalho.</p>
+            </div>
+            <a class="btn btn-principal" href="opcoes.html">Criar um plano</a>
+        </section>
+
+        <section class="dashboard-seccao">
+            <div class="dashboard-titulo">
+                <div>
+                    <p class="dashboard-etiqueta">OS TEUS ESPAÇOS</p>
+                    <h2>Escolhe um plano</h2>
+                </div>
+            </div>
+            <div id="listaPlanos" class="grelha inicio-planos" aria-live="polite">
+                <p class="meta">A carregar planos...</p>
+            </div>
+        </section>
+
+        <section class="dashboard-explicacao">
+            <h2>O que podes fazer no iShopping?</h2>
+            <div class="grelha dashboard-passos">
+                <article class="cartao">
+                    <span class="dashboard-numero">01</span>
+                    <h3>Planear compras</h3>
+                    <p>Cria listas e prepara os artigos antes de ires às compras.</p>
+                </article>
+                <article class="cartao">
+                    <span class="dashboard-numero">02</span>
+                    <h3>Acompanhar despesas</h3>
+                    <p>Regista quantidades e preços e compara os gastos com o orçamento.</p>
+                </article>
+                <article class="cartao">
+                    <span class="dashboard-numero">03</span>
+                    <h3>Partilhar em família</h3>
+                    <p>Usa um plano familiar para partilhar listas e orçamento com outras contas.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="conviteDialog" class="convite-notificacao"
+            aria-labelledby="conviteTitulo" aria-describedby="conviteDescricao">
+        <div class="convite-notificacao-topo">
+            <span class="convite-simbolo" aria-hidden="true">✦</span>
+            <span class="badge badge-aviso">Novo convite familiar</span>
+            <button type="button" id="btnFecharConvite" class="convite-fechar"
+                    aria-label="Fechar notificação">×</button>
+        </div>
+        <p class="dashboard-etiqueta">UM ESPAÇO PARA PARTILHAR</p>
+        <h2 id="conviteTitulo">Recebeste um convite</h2>
+        <p id="conviteDescricao" class="convite-texto">
+            Foste convidado para partilhar um plano familiar.
+        </p>
+        <div class="convite-detalhe">
+            <span class="convite-detalhe-icone" aria-hidden="true">⌂</span>
+            <div>
+                <strong id="conviteNomePlano"></strong>
+                <small id="conviteCriador"></small>
+            </div>
+        </div>
+        <p id="conviteErro" class="mensagem-erro" role="alert" hidden></p>
+        <div class="convite-acoes">
+            <button type="button" id="btnAceitarConvite" class="btn btn-principal">
+                Aceitar convite
+            </button>
+            <button type="button" id="btnRecusarConvite" class="btn btn-secundario">
+                Recusar
+            </button>
+        </div>
+        <button type="button" id="btnAdiarConvite" class="convite-adiar">
+            Agora não
+        </button>
+    </dialog>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/inicio.js?v=20261203105202"></script>
+</body>
+</html>

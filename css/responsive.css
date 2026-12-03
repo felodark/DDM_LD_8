@@ -1,0 +1,43 @@
+/* Ecrãs maiores (tablet / computador) */
+@media (min-width: 600px) {
+    .cartao-login {
+        padding: 40px;
+    }
+}
+
+/* Telemóveis */
+@media (max-width: 600px) {
+    .conteudo { padding: 12px; }
+    .inicio-saudacao {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .inicio-saudacao-estado { margin-left: 67px; }
+    .utilizador { display: none; }
+    .cabecalho-topo { flex-wrap: wrap; gap: 10px; }
+    .seletor-plano-wrap { order: 3; width: 100%; }
+    .seletor-plano-wrap select { flex: 1; min-width: 0; }
+    .menu-toggle { margin: 0 18px 12px; }
+    .menu { padding: 0 18px 16px; }
+
+    .barra-titulo { flex-direction: column; align-items: stretch; }
+    .barra-titulo > .btn,
+    .barra-titulo > .btn-principal { width: 100%; }
+    .filtros select { flex: 1; }
+
+    th, td { padding: 8px; }
+    .tabela-wrap input { width: 80px; }
+
+    dialog { width: 96vw; padding: 16px; }
+    .dialog-botoes .btn { flex: 1; }
+
+    .abas .aba { flex: 1; padding: 0 8px; }
+}
+
+/* Ecrãs muito pequenos */
+@media (max-width: 360px) {
+    .cartao-login {
+        padding: 16px;
+    }
+}

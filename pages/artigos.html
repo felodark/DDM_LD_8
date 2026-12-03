@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Artigos</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body>
+    <header id="cabecalho" class="cabecalho"></header>
+
+    <main class="conteudo">
+        <div class="barra-titulo">
+            <h1>Artigos</h1>
+            <div class="filtros">
+                <select id="filtroTipo" aria-label="Filtrar por tipo de artigo"></select>
+                <button id="btnNovo" class="btn btn-principal">+ Novo artigo</button>
+            </div>
+        </div>
+        <p class="meta">O catálogo reúne artigos e tipos criados pelos membros dos planos a que pertencem. Os registos de outros planos ficam disponíveis para consulta e utilização em compras, mas só podem ser editados no plano de origem.</p>
+
+        <div class="tabela-wrap">
+            <table>
+                <thead><tr><th>Nome</th><th>Tipo</th><th>Registo</th><th></th></tr></thead>
+                <tbody id="corpoTabela"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <dialog id="dlg">
+        <form id="form" novalidate>
+            <h2 id="tituloDlg">Novo artigo</h2>
+            <div class="campo">
+                <label for="tipo">Tipo de artigo</label>
+                <select id="tipo" required></select>
+            </div>
+            <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" maxlength="100" required>
+            </div>
+            <p class="mensagem-erro" role="alert" hidden></p>
+            <div class="dialog-botoes">
+                <button type="button" id="btnCancelar" class="btn btn-secundario">Cancelar</button>
+                <button type="submit" class="btn btn-principal">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/app.js?v=20261203105202"></script>
+    <script src="../js/auth.js?v=20261203105202"></script>
+    <script src="../js/pages/artigos.js?v=20261203105202"></script>
+</body>
+</html>

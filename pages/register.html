@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>iShopping - Criar conta</title>
+    <link rel="stylesheet" href="../css/style.css?v=20261203105202">
+    <link rel="stylesheet" href="../css/responsive.css?v=20261203105202">
+</head>
+<body class="pagina-login">
+    <main class="cartao-login cartao-registo">
+        <h1>Criar conta</h1>
+        <p class="subtitulo">Registe-se para gerir as suas compras domésticas.</p>
+
+        <form id="formRegisto" novalidate>
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" maxlength="100"
+                   autocomplete="name" required autofocus>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" maxlength="50"
+                   autocomplete="username" autocapitalize="none" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   autocomplete="new-password" minlength="4" required>
+
+            <label for="confirmarPassword">Confirmar password</label>
+            <input type="password" id="confirmarPassword" name="confirmarPassword"
+                   autocomplete="new-password" minlength="4" required>
+
+            <p id="mensagemRegisto" class="mensagem-erro" role="alert" hidden></p>
+
+            <button type="submit" id="btnRegistar" class="btn-principal">Criar conta</button>
+        </form>
+
+        <p class="ligacao-login">Já tem conta? <a href="login.html">Iniciar sessão</a></p>
+    </main>
+
+    <script src="../js/utils.js?v=20261203105202"></script>
+    <script src="../js/api/api.js?v=20261203105202"></script>
+    <script src="../js/pages/register.js?v=20261203105202"></script>
+</body>
+</html>
